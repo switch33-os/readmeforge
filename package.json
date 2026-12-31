@@ -1,0 +1,45 @@
+{
+  "name": "readmeforge",
+  "version": "0.1.0",
+  "description": "Local-first README generator and optimizer for open-source projects. Analyze a repository, forge a bilingual README, badges, architecture diagram, license and quality report — no LLM required.",
+  "keywords": [
+    "readme",
+    "readme-generator",
+    "documentation",
+    "open-source",
+    "markdown",
+    "cli",
+    "bilingual"
+  ],
+  "license": "MIT",
+  "author": "ReadmeForge Contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/switch33-os/readmeforge.git"
+  },
+  "homepage": "https://github.com/switch33-os/readmeforge#readme",
+  "bugs": {
+    "url": "https://github.com/switch33-os/readmeforge/issues"
+  },
+  "bin": {
+    "readmeforge": "bin/readmeforge.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node bin/readmeforge.js studio .",
+    "check": "node bin/readmeforge.js check .",
+    "generate": "node bin/readmeforge.js generate . --force"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

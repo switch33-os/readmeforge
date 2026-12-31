@@ -1,0 +1,6 @@
+node_modules/
+.readmeforge/
+.workbuddy/
+*.log
+.DS_Store
+Thumbs.db

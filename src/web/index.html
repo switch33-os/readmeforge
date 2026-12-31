@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>ReadmeForge Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23e2582b'/%3E%3Cpath d='M10 23V9h6.2c2.9 0 4.8 1.7 4.8 4.3 0 1.8-.9 3.2-2.6 3.9L22 23h-4l-3-5.1H14V23h-4Zm4-8.2h2c1.1 0 1.8-.6 1.8-1.5S17.1 12 16 12h-2v2.8Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar">
+    <button class="brand" type="button" data-step="overview" aria-label="回到项目概览">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="34" height="34"><rect width="32" height="32" rx="9" fill="#e2582b"/><path d="M10 23V9h6.2c2.9 0 4.8 1.7 4.8 4.3 0 1.8-.9 3.2-2.6 3.9L22 23h-4l-3-5.1H14V23h-4Zm4-8.2h2c1.1 0 1.8-.6 1.8-1.5S17.1 12 16 12h-2v2.8Z" fill="#fff"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>ReadmeForge</strong>
+        <small>开源文档工作台</small>
+      </span>
+      <span class="version-pill" id="versionPill">v0.1</span>
+    </button>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <span class="project-label">当前项目</span>
+        <span class="signal-dot" title="本地解析完成"></span>
+      </div>
+      <div class="project-name" id="sideProjectName">readmeforge</div>
+      <div class="project-path" id="sideProjectPath">—</div>
+      <div class="project-meta">
+        <span id="sideKind">命令行工具</span>
+        <span class="meta-dot"></span>
+        <span id="sideFiles">0 个文件</span>
+        <span class="meta-dot"></span>
+        <span id="sideLang">JavaScript</span>
+      </div>
+      <div class="project-source" id="sideConfigSource" hidden></div>
+    </div>
+
+    <div class="step-label">工作流程</div>
+    <nav class="steps" id="steps" aria-label="工作流程">
+      <button type="button" class="step-item" data-step="overview"><span class="step-num">01</span><span class="step-name">项目概览</span><span class="step-arrow">→</span></button>
+      <button type="button" class="step-item" data-step="content"><span class="step-num">02</span><span class="step-name">文档内容</span><span class="step-arrow">→</span></button>
+      <button type="button" class="step-item" data-step="badges"><span class="step-num">03</span><span class="step-name">项目徽章</span><span class="step-arrow">→</span></button>
+      <button type="button" class="step-item" data-step="architecture"><span class="step-num">04</span><span class="step-name">架构图</span><span class="step-arrow">→</span></button>
+      <button type="button" class="step-item" data-step="license"><span class="step-num">05</span><span class="step-name">开源许可证</span><span class="step-arrow">→</span></button>
+      <button type="button" class="step-item" data-step="quality"><span class="step-num">06</span><span class="step-name">质量检查</span><span class="step-chip" id="stepQualityChip">—</span></button>
+      <button type="button" class="step-item" data-step="export"><span class="step-num">07</span><span class="step-name">导出交付</span><span class="step-arrow">→</span></button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button type="button" class="side-score" id="sideScoreCard" data-step="quality">
+        <span class="ring ring-sm" id="sideRing" style="--p:0"><span id="sideRingText">0</span></span>
+        <span class="side-score-text">
+          <span class="side-score-label">README 质量评分</span>
+          <span class="side-score-value" id="sideScoreValue">正在计算…</span>
+        </span>
+        <span class="side-score-arrow">→</span>
+      </button>
+      <div class="local-note">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 10 4.1-1.8 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>本地解析 · 源码不会离开本机</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ Main ============ -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <div class="crumb"><span>ReadmeForge</span><span class="crumb-sep">/</span><span id="crumbStep">项目概览</span></div>
+        <h1 id="pageTitle">项目概览</h1>
+        <p id="pageSubtitle">已自动读取项目清单、源码结构与关键配置</p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn ghost" id="btnReanalyze">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+          重新分析
+        </button>
+        <button type="button" class="btn primary" id="btnQuickExport">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          一键导出
+          <span class="kbd">ZIP</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content" id="content">
+
+      <!-- ============ 1. Overview ============ -->
+      <section class="panel" data-panel="overview">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <div class="eyebrow light">AUTO ANALYSIS · 自动解析</div>
+            <h2 id="ovHeroTitle">项目画像</h2>
+            <p id="ovHeroDesc"></p>
+            <div class="hero-chips" id="ovHeroChips"></div>
+            <div class="hero-actions">
+              <button type="button" class="btn primary" data-step="content">开始完善文档
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+              <button type="button" class="btn on-dark" data-step="quality">查看质量报告</button>
+            </div>
+          </div>
+          <div class="hero-stats" id="ovHeroStats"></div>
+        </div>
+
+        <div class="metrics-grid" id="ovMetrics"></div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <div><div class="eyebrow">STACK</div><h3>技术栈与语言占比</h3></div>
+              <span class="pill" id="ovEcosystemPill">—</span>
+            </div>
+            <div class="lang-bars" id="ovLanguages"></div>
+            <div class="sub-label">框架与工具</div>
+            <div class="chips" id="ovFrameworks"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div><div class="eyebrow">SIGNALS</div><h3>仓库信号</h3></div>
+            </div>
+            <div class="signals" id="ovSignals"></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <div><div class="eyebrow">COMMANDS</div><h3>自动识别的命令</h3></div>
+              <span class="hint-inline">可在「文档内容」中修改</span>
+            </div>
+            <div class="command-list" id="ovCommands"></div>
+            <div class="entry-row" id="ovEntries"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div><div class="eyebrow">STRUCTURE</div><h3>目录结构</h3></div>
+              <span class="hint-inline" id="ovFileCount"></span>
+            </div>
+            <pre class="tree" id="ovTree"></pre>
+          </div>
+        </div>
+
+        <div class="card diagram-card">
+          <div class="card-head">
+            <div><div class="eyebrow">ARCHITECTURE</div><h3>自动推断的架构草图</h3></div>
+            <button type="button" class="btn small ghost" data-step="architecture">查看大图与 Mermaid →</button>
+          </div>
+          <div class="mini-diagram" id="ovDiagram"></div>
+        </div>
+      </section>
+
+      <!-- ============ 2. Content ============ -->
+      <section class="panel" data-panel="content">
+        <div class="workbench" data-workbench="content">
+          <aside class="control-panel">
+            <div class="panel-scroll">
+              <section class="form-card">
+                <div class="card-head"><div><div class="eyebrow">BASICS</div><h3>基本信息</h3></div></div>
+                <label class="field"><span>项目名称</span><input type="text" data-bind="name" autocomplete="off" spellcheck="false"></label>
+                <div class="field-row">
+                  <label class="field"><span>作者 / 组织</span><input type="text" data-bind="author" autocomplete="off"></label>
+                  <label class="field field-narrow"><span>年份</span><input type="text" data-bind="year" maxlength="4" autocomplete="off"></label>
+                </div>
+                <label class="field"><span>仓库地址 <em>可选</em></span><input type="url" data-bind="repoUrl" placeholder="https://github.com/you/repo" autocomplete="off" spellcheck="false"></label>
+                <p class="hint">用于 clone 命令与 Star / CI 动态徽章；留空不影响本地生成。</p>
+                <div class="field">
+                  <span>文档语言</span>
+                  <div class="segmented full" data-seg="langMode">
+                    <button type="button" data-value="bilingual">中英双语</button>
+                    <button type="button" data-value="zh">仅中文</button>
+                    <button type="button" data-value="en">仅英文</button>
+                  </div>
+                </div>
+                <div class="field" id="primaryLangRow">
+                  <span>主文档语言 <em>写入 README.md</em></span>
+                  <div class="segmented full" data-seg="primaryLanguage">
+                    <button type="button" data-value="zh">简体中文</button>
+                    <button type="button" data-value="en">English</button>
+                  </div>
+                  <p class="hint" id="nameHint"></p>
+                </div>
+              </section>
+
+              <section class="form-card">
+                <div class="card-head">
+                  <div><div class="eyebrow">COPY</div><h3>文案内容</h3></div>
+                  <div class="segmented small" data-seg="contentLang">
+                    <button type="button" data-lang="zh">中文</button>
+                    <button type="button" data-lang="en">English</button>
+                  </div>
+                </div>
+                <p class="hint">同一份配置驱动两份文档，切换语言分别编辑。</p>
+                <label class="field" data-lang-field="zh"><span>一句话定位</span><input type="text" data-bind="tagline.zh" autocomplete="off"></label>
+                <label class="field" data-lang-field="en"><span>Tagline</span><input type="text" data-bind="tagline.en" autocomplete="off"></label>
+                <label class="field" data-lang-field="zh"><span>项目简介</span><textarea rows="4" data-bind="description.zh"></textarea></label>
+                <label class="field" data-lang-field="en"><span>Description</span><textarea rows="4" data-bind="description.en"></textarea></label>
+                <label class="field" data-lang-field="zh"><span>功能特性 <em>每行一条</em></span><textarea rows="6" data-bind="features.zh" data-list="true"></textarea></label>
+                <label class="field" data-lang-field="en"><span>Features <em>one per line</em></span><textarea rows="6" data-bind="features.en" data-list="true"></textarea></label>
+              </section>
+
+              <section class="form-card">
+                <div class="card-head">
+                  <div><div class="eyebrow">USAGE</div><h3>使用示例</h3></div>
+                  <div class="segmented small" data-seg="contentLang">
+                    <button type="button" data-lang="zh">中文</button>
+                    <button type="button" data-lang="en">English</button>
+                  </div>
+                </div>
+                <p class="hint">支持 Markdown 与代码块。留空时：CLI 自动生成命令示例，开发库生成最小代码片段。</p>
+                <textarea class="code-input" rows="9" data-bind="usage.zh" data-lang-field="zh" placeholder="```bash&#10;npx your-cli --help&#10;```" spellcheck="false"></textarea>
+                <textarea class="code-input" rows="9" data-bind="usage.en" data-lang-field="en" placeholder="```bash&#10;npx your-cli --help&#10;```" spellcheck="false"></textarea>
+              </section>
+
+              <section class="form-card">
+                <div class="card-head"><div><div class="eyebrow">DEMO</div><h3>演示与截图</h3></div></div>
+                <label class="field"><span>演示截图路径 <em>仓库内相对路径</em></span><input type="text" data-bind="demoImage" placeholder="docs/screenshot.png" autocomplete="off" spellcheck="false"></label>
+                <label class="field"><span>在线演示链接</span><input type="url" data-bind="demoUrl" placeholder="https://demo.example.com" autocomplete="off" spellcheck="false"></label>
+                <p class="hint">填写后自动开启「演示」章节，并在质量检查中获得「演示与截图」分数。</p>
+              </section>
+
+              <section class="form-card">
+                <div class="card-head"><div><div class="eyebrow">QUICK START</div><h3>快速开始命令</h3></div><span class="hint-inline">自动识别，可编辑</span></div>
+                <label class="field"><span>安装 <em>每行一条</em></span><textarea rows="2" data-bind="commands.install" data-list="true" spellcheck="false"></textarea></label>
+                <label class="field"><span>启动</span><textarea rows="2" data-bind="commands.dev" data-list="true" spellcheck="false"></textarea></label>
+                <label class="field"><span>构建</span><textarea rows="2" data-bind="commands.build" data-list="true" spellcheck="false"></textarea></label>
+                <label class="field"><span>测试</span><textarea rows="2" data-bind="commands.test" data-list="true" spellcheck="false"></textarea></label>
+              </section>
+
+              <section class="form-card">
+                <div class="card-head"><div><div class="eyebrow">SECTIONS</div><h3>章节开关</h3></div></div>
+                <div class="toggle-grid" id="sectionToggles"></div>
+              </section>
+            </div>
+          </aside>
+          <div class="doc-slot" id="slot-content">
+            <!-- Shared document panel lives here (moved to the badges slot when needed) -->
+            <section class="doc-panel" id="docPanel">
+              <div class="doc-toolbar">
+                <div class="doc-tabs" id="docTabs"></div>
+                <div class="doc-tools">
+                  <span class="doc-status" id="docStatus"></span>
+                  <button type="button" class="btn tiny ghost" id="btnCopyMd">复制</button>
+                  <button type="button" class="btn tiny accent" id="btnResetDoc" hidden>恢复模板</button>
+                  <div class="segmented small view-seg" id="viewSeg">
+                    <button type="button" data-view="preview">预览</button>
+                    <button type="button" data-view="split">分栏</button>
+                    <button type="button" data-view="source">源码</button>
+                  </div>
+                </div>
+              </div>
+              <div class="manual-banner" id="manualBanner" hidden></div>
+              <div class="doc-body" id="docBody">
+                <div class="editor-pane" id="editorPane">
+                  <div class="pane-label">MARKDOWN 源码 <span class="pane-hint">输入时会实时渲染与重新评分</span></div>
+                  <textarea id="mdEditor" spellcheck="false" aria-label="Markdown 源码"></textarea>
+                </div>
+                <div class="preview-pane" id="previewPane">
+                  <div class="pane-label">实时预览 <span class="pane-hint" id="previewFileName">README.md</span></div>
+                  <article class="markdown-body" id="mdPreview"></article>
+                </div>
+              </div>
+              <div class="doc-footer">
+                <span class="doc-file" id="docFile">README.md</span>
+                <span class="doc-stats" id="docStats"></span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. Badges ============ -->
+      <section class="panel" data-panel="badges">
+        <div class="workbench" data-workbench="badges">
+          <aside class="control-panel">
+            <div class="panel-scroll">
+              <section class="form-card">
+                <div class="card-head"><div><div class="eyebrow">BADGES</div><h3>徽章选择</h3></div><span class="pill" id="badgeCountPill">0 个已选</span></div>
+                <p class="hint">徽章由 shields.io 渲染，许可证、语言、版本与运行时会自动填充；Studio 内使用本地 SVG 预览，离线也能看清。</p>
+                <div class="badge-list" id="badgeCatalog"></div>
+              </section>
+              <section class="form-card">
+                <div class="card-head"><div><div class="eyebrow">WALL</div><h3>徽章墙</h3></div><button type="button" class="btn tiny ghost" id="btnCopyBadges">复制 Markdown</button></div>
+                <div class="badge-wall" id="badgeWall"></div>
+                <div class="badge-code" id="badgeCode"></div>
+              </section>
+            </div>
+          </aside>
+          <div class="doc-slot" id="slot-badges"></div>
+        </div>
+      </section>
+
+      <!-- ============ 4. Architecture ============ -->
+      <section class="panel" data-panel="architecture">
+        <div class="workbench" data-workbench="architecture">
+          <aside class="control-panel">
+            <div class="panel-scroll">
+              <section class="form-card">
+                <div class="card-head"><div><div class="eyebrow">LAYOUT</div><h3>架构图设置</h3></div></div>
+                <label class="switch-row"><input type="checkbox" data-arch-toggle="includeInput"><span class="switch-ui"></span><span><strong>显示「项目输入」层</strong><small>把仓库源码与配置作为数据流的起点</small></span></label>
+                <label class="switch-row"><input type="checkbox" data-arch-toggle="includeOutput"><span class="switch-ui"></span><span><strong>显示「文档产物」层</strong><small>强调 README、LICENSE 与架构图的交付</small></span></label>
+                <p class="hint">分层由目录、入口与清单自动推断：解析、生成、架构、检查、许可证、导出等模块会各归其位。</p>
+              </section>
+              <section class="form-card">
+                <div class="card-head"><div><div class="eyebrow">MODULES</div><h3>已识别模块</h3></div><span class="pill" id="archModulePill">—</span></div>
+                <div class="module-list" id="archModuleList"></div>
+              </section>
+              <section class="form-card soft">
+                <div class="card-head"><div><div class="eyebrow">EXPORT</div><h3>输出说明</h3></div></div>
+                <ul class="plain-list">
+                  <li>README 内嵌 <code>Mermaid</code> 代码块，GitHub、GitLab 等平台可直接渲染</li>
+                  <li>同时生成 <code>docs/architecture.mmd</code> 与 <code>docs/architecture.svg</code></li>
+                  <li>中英文 README 各自使用对应语言的图，不会混排</li>
+                </ul>
+              </section>
+            </div>
+          </aside>
+          <section class="canvas-panel">
+            <div class="canvas-toolbar">
+              <div class="segmented small" id="archLangSeg">
+                <button type="button" data-arch-lang="zh">中文图</button>
+                <button type="button" data-arch-lang="en">English</button>
+              </div>
+              <div class="canvas-actions">
+                <div class="segmented small" id="archViewSeg">
+                  <button type="button" data-arch-view="diagram">图形预览</button>
+                  <button type="button" data-arch-view="mermaid">Mermaid 源码</button>
+                </div>
+                <button type="button" class="btn tiny ghost" id="btnCopyMermaid">复制</button>
+              </div>
+            </div>
+            <div class="canvas-body" id="archCanvas"></div>
+            <div class="canvas-foot">
+              <span id="archFootNote">自动推断 · 目录变化后点右上角「重新分析」刷新</span>
+              <span class="canvas-legend" id="archLegend"></span>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ============ 5. License ============ -->
+      <section class="panel" data-panel="license">
+        <div class="workbench" data-workbench="license">
+          <aside class="control-panel">
+            <div class="panel-scroll">
+              <section class="form-card">
+                <div class="card-head"><div><div class="eyebrow">LICENSE</div><h3>选择许可证</h3></div></div>
+                <p class="hint">拿不准？个人项目与工具优先 MIT；企业或涉及专利选 Apache-2.0；希望衍生作品持续开源选 GPL-3.0；文件级 Copyleft 选 MPL-2.0。</p>
+                <div class="license-list" id="licenseList"></div>
+              </section>
+              <section class="form-card">
+                <div class="card-head"><div><div class="eyebrow">COPYRIGHT</div><h3>版权信息</h3></div></div>
+                <div class="field-row">
+                  <label class="field"><span>作者 / 组织</span><input type="text" data-bind="author" autocomplete="off"></label>
+                  <label class="field field-narrow"><span>年份</span><input type="text" data-bind="year" maxlength="4" autocomplete="off"></label>
+                </div>
+                <p class="hint">版权行会写入 LICENSE 与 README 的许可证章节。</p>
+              </section>
+              <section class="form-card" id="licenseMetaCard"></section>
+            </div>
+          </aside>
+          <section class="canvas-panel license-panel">
+            <div class="canvas-toolbar">
+              <div class="file-chip">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
+                LICENSE <span class="pill" id="licenseSpdx">MIT</span>
+              </div>
+              <div class="canvas-actions">
+                <button type="button" class="btn tiny ghost" id="btnCopyLicense">复制全文</button>
+              </div>
+            </div>
+            <div class="canvas-body license-body"><pre id="licenseText" class="license-text"></pre></div>
+            <div class="canvas-foot">更改许可证后，README 徽章与许可证章节会同步更新</div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ============ 6. Quality ============ -->
+      <section class="panel" data-panel="quality">
+        <div class="quality-hero card">
+          <div class="quality-score-wrap" id="qualityScoreWrap"></div>
+          <div class="quality-copy">
+            <div class="eyebrow">README SCORECARD</div>
+            <h2 id="qualityHeadline">正在检查文档质量</h2>
+            <p id="qualitySummary"></p>
+            <div class="quality-counts" id="qualityCounts"></div>
+          </div>
+          <div class="quality-actions">
+            <button type="button" class="btn primary" data-step="content">去完善文档</button>
+            <button type="button" class="btn ghost" id="btnGoExport">导出 README</button>
+          </div>
+        </div>
+        <div class="quality-bar">
+          <div class="segmented small" id="qualityFilter">
+            <button type="button" data-qfilter="all">全部</button>
+            <button type="button" data-qfilter="issue">待改进</button>
+            <button type="button" data-qfilter="pass">已通过</button>
+          </div>
+          <span class="hint-inline" id="qualityHint">评分实时更新：手动修改 Markdown 后会自动重新检查</span>
+        </div>
+        <div class="check-grid" id="qualityList"></div>
+      </section>
+
+      <!-- ============ 7. Export ============ -->
+      <section class="panel" data-panel="export">
+        <div class="export-layout">
+          <div class="export-main card">
+            <div class="export-head">
+              <div>
+                <div class="eyebrow">EXPORT</div>
+                <h2>交付你的 README</h2>
+                <p id="exportSummary"></p>
+              </div>
+              <button type="button" class="btn primary large" id="btnDownloadZip">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+                下载全部 (.zip)
+              </button>
+            </div>
+            <div class="file-list" id="exportFileList"></div>
+            <div class="export-note">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+              配置快照会导出当前表单设置；手动编辑过的 Markdown 正文以你编辑后的版本为准。
+            </div>
+          </div>
+          <aside class="export-side">
+            <div class="card write-card">
+              <div class="eyebrow">WRITE TO PROJECT</div>
+              <h3>直接写入项目</h3>
+              <p class="hint">将左侧文件写入 <code id="writeRoot">—</code>。同名文件会先备份到 <code>.readmeforge/backups/</code>，再用生成结果替换。</p>
+              <div class="write-warning">
+                <strong>写入前请确认</strong>
+                <span>如果项目已纳入 Git，写入后可以直接用 <code>git diff</code> 检查改动并决定是否保留。</span>
+              </div>
+              <button type="button" class="btn dark full" id="btnWriteProject">写入项目</button>
+              <div id="writeResult"></div>
+            </div>
+            <div class="card">
+              <div class="eyebrow">CHECKLIST</div>
+              <h3>发布前清单</h3>
+              <ul class="check-list" id="exportChecklist"></ul>
+            </div>
+            <div class="card soft">
+              <div class="eyebrow">CONFIG SNAPSHOT</div>
+              <h3>readmeforge.config.json</h3>
+              <p class="hint">把配置一并提交到仓库，团队成员或 CI 下次执行 <code>readmeforge generate</code> 时即可复现同样的文档结构。</p>
+              <button type="button" class="btn ghost small" id="btnCopyConfig">复制配置</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+<div class="modal-root" id="modalRoot"></div>
+
+<!--__BOOTSTRAP__-->
+<script src="/assets/markdown.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

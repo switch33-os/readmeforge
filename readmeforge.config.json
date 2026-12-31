@@ -1,0 +1,104 @@
+{
+  "name": "ReadmeForge",
+  "tagline": {
+    "zh": "把代码目录，锻造成一份漂亮的 README",
+    "en": "Forge a beautiful README from your repository"
+  },
+  "description": {
+    "zh": "零依赖的本地 README 生成与优化工具：自动解析项目结构，生成中英双语 README、徽章、架构图、开源许可证与质量报告。全程基于项目解析与模板推断，不需要大模型，代码不离开本机。",
+    "en": "A zero-dependency, local-first README generator and optimizer. Analyze a repository, then forge a bilingual README with badges, an architecture diagram, an open-source license and a quality report — all from static analysis and templates, with no LLM required and nothing leaving your machine."
+  },
+  "author": "ReadmeForge Contributors",
+  "year": "2026",
+  "version": "0.1.0",
+  "repoUrl": "https://github.com/switch33-os/readmeforge",
+  "homepage": "",
+  "license": "MIT",
+  "languageMode": "bilingual",
+  "primaryLanguage": "zh",
+  "features": {
+    "zh": [
+      "**自动解析项目目录**：识别 Node.js、Python、Go、Rust、Java、Ruby、PHP、.NET、Dart、Swift 与 C/C++ 生态，推断项目类型、入口、模块划分与可执行命令",
+      "**零依赖生成文档**：内置中英双语 README 模板、徽章目录、Mermaid / SVG 架构图与 7 种 SPDX 许可证原文，克隆后无需安装任何依赖即可运行",
+      "**实时所见即所得**：Studio 工作台提供预览、分栏、源码三种视图，左侧改文案、右侧立即刷新，也支持直接手动编辑 Markdown",
+      "**15 项质量检查**：百分制评分与 A+ ~ D 等级，逐条指出问题并给出可执行的改进建议，可通过 `--min` 接入 CI 作为门禁",
+      "**离线预览与隐私优先**：徽章使用内联 SVG 预览，服务只监听 `127.0.0.1`，不调用大模型、不上传任何代码",
+      "**可控的一键导出**：下载 ZIP、复制单个文件或直接写回项目目录，覆盖已有文件前自动备份到 `.readmeforge/backups/`"
+    ],
+    "en": [
+      "**Repository analysis** — detects Node.js, Python, Go, Rust, Java, Ruby, PHP, .NET, Dart, Swift and C/C++ projects, then infers project type, entry points, modules and runnable commands",
+      "**Zero-dependency generation** — built-in bilingual README templates, badge catalog, Mermaid/SVG architecture diagrams and the full text of 7 SPDX licenses; runs straight from a clone with nothing to install",
+      "**Live, WYSIWYG Studio** — preview, split and source views keep the form, the Markdown and the rendered README in sync, while still letting you edit Markdown by hand",
+      "**15-point quality report** — a 100-point score with an A+ to D grade, per-rule findings and actionable fixes; fail CI with `--min` when quality drops",
+      "**Offline preview, privacy first** — badges render as inline SVG, the server binds to `127.0.0.1` only, and your code is never sent to an LLM or any third party",
+      "**Safe one-click export** — download a ZIP, copy a single file, or write straight into the project with automatic backups under `.readmeforge/backups/`"
+    ]
+  },
+  "badges": [
+    "license",
+    "language",
+    "version",
+    "runtime",
+    "tests",
+    "stars",
+    "prs",
+    "custom-1"
+  ],
+  "customBadges": [
+    {
+      "label": "dependencies",
+      "message": "0",
+      "color": "2f7d4f",
+      "link": ""
+    }
+  ],
+  "architecture": {
+    "includeInput": true,
+    "includeOutput": true
+  },
+  "commands": {
+    "install": [
+      "npm install"
+    ],
+    "dev": [
+      "npm start"
+    ],
+    "build": [],
+    "test": [
+      "npm test"
+    ]
+  },
+  "usage": {
+    "zh": "在项目目录启动本地工作台（默认 `http://127.0.0.1:4321`，端口被占用时会自动顺延）：\n\n```bash\nnode bin/readmeforge.js studio .\n```\n\n常用命令：\n\n```bash\n# 只分析项目，输出技术栈、命令与目录结构\nnode bin/readmeforge.js analyze . --json\n\n# 生成中英双语 README、LICENSE、配置快照与架构图\nnode bin/readmeforge.js generate . --lang both --license MIT\n\n# 检查现有 README 的质量，低于 90 分时以非零状态退出\nnode bin/readmeforge.js check . --min 90\n\n# 列出全部支持的许可证，或导出指定许可证全文\nnode bin/readmeforge.js license --list\nnode bin/readmeforge.js license Apache-2.0 --author \"ReadmeForge Contributors\" --out ./LICENSE\n```\n\n生成的文件：`README.md`（主语言）、`README.en.md`（或 `README.zh-CN.md`）、`LICENSE`、`readmeforge.config.json`、`docs/architecture.mmd`、`docs/architecture.svg`。",
+    "en": "Start the local Studio in your project directory (it defaults to `http://127.0.0.1:4321` and automatically picks the next free port if that one is taken):\n\n```bash\nnode bin/readmeforge.js studio .\n```\n\nDay-to-day commands:\n\n```bash\n# Analyze the repository and print the stack, commands and structure\nnode bin/readmeforge.js analyze . --json\n\n# Generate a bilingual README, LICENSE, config snapshot and architecture diagram\nnode bin/readmeforge.js generate . --lang both --license MIT\n\n# Check an existing README and exit non-zero below 90 points\nnode bin/readmeforge.js check . --min 90\n\n# List supported licenses, or export the full text of one\nnode bin/readmeforge.js license --list\nnode bin/readmeforge.js license Apache-2.0 --author \"ReadmeForge Contributors\" --out ./LICENSE\n```\n\nThe generated files are `README.md` (primary language), `README.en.md` (or `README.zh-CN.md`), `LICENSE`, `readmeforge.config.json`, `docs/architecture.mmd` and `docs/architecture.svg`."
+  },
+  "demoImage": "docs/screenshot.png",
+  "demoUrl": "",
+  "roadmap": {
+    "zh": [
+      "更多生态与框架的解析器，包含 monorepo 工作区的逐包识别",
+      "README 模板与团队风格预设的导入导出",
+      "GitHub Action：在 Pull Request 中评论 README 质量变化",
+      "架构图手动拖拽微调，并支持导出 PNG / PDF"
+    ],
+    "en": [
+      "Parsers for more ecosystems and frameworks, including per-package detection inside monorepos",
+      "Import and export of README templates and team style presets",
+      "GitHub Action that comments README quality changes on pull requests",
+      "Drag-and-drop diagram tweaking with PNG / PDF export"
+    ]
+  },
+  "sections": {
+    "badges": true,
+    "demo": true,
+    "features": true,
+    "architecture": true,
+    "techStack": true,
+    "structure": true,
+    "quickstart": true,
+    "usage": true,
+    "roadmap": true,
+    "contributing": true,
+    "license": true
+  }
+}
