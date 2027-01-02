@@ -73,7 +73,7 @@
     "en": "Start the local Studio in your project directory (it defaults to `http://127.0.0.1:4321` and automatically picks the next free port if that one is taken):\n\n```bash\nnode bin/readmeforge.js studio .\n```\n\nDay-to-day commands:\n\n```bash\n# Analyze the repository and print the stack, commands and structure\nnode bin/readmeforge.js analyze . --json\n\n# Generate a bilingual README, LICENSE, config snapshot and architecture diagram\nnode bin/readmeforge.js generate . --lang both --license MIT\n\n# Check an existing README and exit non-zero below 90 points\nnode bin/readmeforge.js check . --min 90\n\n# List supported licenses, or export the full text of one\nnode bin/readmeforge.js license --list\nnode bin/readmeforge.js license Apache-2.0 --author \"ReadmeForge Contributors\" --out ./LICENSE\n```\n\nThe generated files are `README.md` (primary language), `README.en.md` (or `README.zh-CN.md`), `LICENSE`, `readmeforge.config.json`, `docs/architecture.mmd` and `docs/architecture.svg`."
   },
   "demoImage": "docs/screenshot.png",
-  "demoUrl": "",
+  "demoUrl": "https://switch33-os.github.io/readmeforge/promo/",
   "roadmap": {
     "zh": [
       "更多生态与框架的解析器，包含 monorepo 工作区的逐包识别",

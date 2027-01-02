@@ -25,6 +25,8 @@ A zero-dependency, local-first README generator and optimizer. Analyze a reposit
 
 ![ReadmeForge preview](docs/screenshot.png)
 
+Live demo: [https://switch33-os.github.io/readmeforge/promo/](https://switch33-os.github.io/readmeforge/promo/)
+
 ## Architecture
 
 The diagram below shows how the main modules fit together:
@@ -33,7 +35,7 @@ The diagram below shows how the main modules fit together:
 %% ReadmeForge architecture diagram (en)
 flowchart TB
   subgraph L_input["Input"]
-    repo["Repository<br/>21 source files · 40 total"]
+    repo["Repository<br/>23 source files · 44 total"]
   end
   subgraph L_interface["Entry Points"]
     cli["CLI<br/>bin/readmeforge.js"]
@@ -77,7 +79,7 @@ flowchart TB
 | Category | Details |
 | --- | --- |
 | Project type | CLI tool |
-| Primary language | JavaScript · 76.3% (19 source files) |
+| Primary language | JavaScript · 66.3% (19 source files) |
 | Runtime | Node.js >=18 |
 | Testing | `npm test` |
 | CI | GitHub Actions (`ci.yml`) |
@@ -91,8 +93,10 @@ readmeforge/
 ├── bin/
 │   └── readmeforge.js
 ├── docs/
+│   ├── promo/
 │   ├── architecture.mmd
 │   ├── architecture.svg
+│   ├── index.html
 │   ├── PRODUCT.md
 │   └── screenshot.png
 ├── src/

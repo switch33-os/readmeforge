@@ -25,6 +25,8 @@
 
 ![ReadmeForge 界面预览](docs/screenshot.png)
 
+在线体验：[https://switch33-os.github.io/readmeforge/promo/](https://switch33-os.github.io/readmeforge/promo/)
+
 ## 架构
 
 下图展示了项目的模块划分与主要协作关系：
@@ -33,7 +35,7 @@
 %% ReadmeForge architecture diagram (zh)
 flowchart TB
   subgraph L_input["项目输入"]
-    repo["项目仓库<br/>21 个源码文件 · 共 40 个文件"]
+    repo["项目仓库<br/>23 个源码文件 · 共 44 个文件"]
   end
   subgraph L_interface["交互入口"]
     cli["CLI 命令行<br/>bin/readmeforge.js"]
@@ -77,7 +79,7 @@ flowchart TB
 | 类别 | 内容 |
 | --- | --- |
 | 项目类型 | 命令行工具 |
-| 主要语言 | JavaScript · 76.3%（19 个源码文件） |
+| 主要语言 | JavaScript · 66.3%（19 个源码文件） |
 | 运行时 | Node.js >=18 |
 | 测试 | `npm test` |
 | 持续集成 | GitHub Actions (`ci.yml`) |
@@ -91,8 +93,10 @@ readmeforge/
 ├── bin/
 │   └── readmeforge.js
 ├── docs/
+│   ├── promo/
 │   ├── architecture.mmd
 │   ├── architecture.svg
+│   ├── index.html
 │   ├── PRODUCT.md
 │   └── screenshot.png
 ├── src/
