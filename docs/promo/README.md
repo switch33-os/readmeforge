@@ -21,9 +21,13 @@
 
 10 张卡片：自动解析 → 中英双语 README → 功能徽章 → 架构图 → 开源许可证 → 质量检查 → Studio 工作台 → 一键导出 → 本地优先 · 零依赖 → 开始锻造（CTA）。
 
+每张卡片包含：图标 + 标题 + 命令/格式提示 + 3 个要点（`points` 数组，每项为 `[加粗小标题, 一句说明]`）。左侧叙事栏同步显示本章故事、Key takeaway 与进度。
+
 ## 实现说明
 
 - 单文件 HTML，内联 CSS / JS / SVG 图标，不依赖任何 CDN、字体或图片
+- 卡片是舞台的视觉主体：尺寸由 `--card-w`（`min(700px, 44vw, 70vh, 舞台宽 - 110px)`）推导，`--card-h` 与 `--card-fs` 跟随缩放，卡内所有字号/间距用 `em`，因此任何窗口尺寸下文字都保持大而清晰
+- 手机端（≤860px）卡片只保留加粗的三个要点标题，隐藏小字说明；矮屏横屏自动切回左右布局
 - 风格基于 [AI_Animation](https://github.com/UncleCheng-li/AI_Animation) 技能库中的 `card-theater`（`apple-aurora-track` 模板：极光背景 + 液态玻璃卡片轨道 + 荧光笔高亮 + 侧边栏叙事），并按 ReadmeForge 的墨黑 / 暖橙品牌色重新设计
 - 遵循 `prefers-reduced-motion`：系统开启减少动效时默认暂停自动播放
 - 修改文案只需编辑文件内 `I18N` 对象中的 `zh` / `en` 两份 `cards` 数组

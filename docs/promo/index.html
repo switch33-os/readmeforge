@@ -27,6 +27,11 @@
     --font-sans: "Inter", "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", "Fira Code", Consolas, "Liberation Mono", monospace;
     --sidebar-w: 396px;
+    /* Card fills the stage: bounded by stage width, viewport width and height */
+    --card-w: min(800px, 44vw, 70vh, calc(100vw - var(--sidebar-w) - 110px));
+    --card-h: calc(var(--card-w) * .93);
+    --card-fs: calc(var(--card-w) / 34);
+    --card-gap: 44px;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -75,6 +80,8 @@
     box-shadow: 30px 0 80px -40px rgba(0, 0, 0, .8);
     min-height: 0;
   }
+  /* flex children must never shrink, otherwise text overlaps on short screens */
+  .sidebar > * { flex: none; }
 
   .brand { display: flex; align-items: center; gap: 11px; }
   .logo { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; flex: none;
@@ -85,8 +92,8 @@
   .kicker { margin-top: 3px; font-size: 9.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--faint); }
   .ver { margin-left: auto; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); padding: 4px 8px; border: 1px solid var(--line); border-radius: 99px; }
 
-  .hero { margin-top: 30px; }
-  .hero h1 { font-size: clamp(27px, 2.5vw, 36px); line-height: 1.22; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+  .hero { margin-top: 28px; }
+  .hero h1 { font-size: clamp(28px, 2.55vw, 38px); line-height: 1.2; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
   .hero .grad { background: linear-gradient(94deg, #ffe0cd 0%, #ff8a55 46%, #f2b35a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
   .chapter { margin-top: 30px; display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--c); transition: color .45s ease; }
@@ -95,14 +102,14 @@
 
   .story-wrap { margin-top: 12px; min-height: 0; transition: opacity .22s ease, transform .22s ease; }
   .story-wrap.swap { opacity: 0; transform: translateY(8px); }
-  .chapter-title { font-size: 21px; font-weight: 750; letter-spacing: -.015em; line-height: 1.25; }
-  .story { margin-top: 12px; font-size: 14.5px; line-height: 1.82; color: #cfc6ba; font-weight: 400; letter-spacing: .005em; }
+  .chapter-title { font-size: 23px; font-weight: 750; letter-spacing: -.015em; line-height: 1.25; }
+  .story { margin-top: 12px; font-size: 15.5px; line-height: 1.8; color: #d3cabe; font-weight: 400; letter-spacing: .005em; }
   .story strong { color: #fffdf8; font-weight: 650; }
   .story code { font-family: var(--font-mono); font-size: .86em; padding: 1.5px 6px; border-radius: 6px; background: rgba(245, 239, 230, .08); color: var(--c); transition: color .45s ease; }
 
   .takeaway { margin-top: 18px; padding: 13px 15px 14px; border-radius: 0 14px 14px 0; border-left: 2px solid var(--c); background: linear-gradient(90deg, rgba(245, 239, 230, .055), rgba(245, 239, 230, .015)); transition: border-color .45s ease; }
-  .tk-label { font-size: 9.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--c); transition: color .45s ease; }
-  .takeaway p { margin-top: 6px; font-size: 12.5px; line-height: 1.65; color: #d9d0c4; }
+  .tk-label { font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--c); transition: color .45s ease; }
+  .takeaway p { margin-top: 6px; font-size: 13.8px; line-height: 1.65; color: #e0d7cb; }
 
   .side-foot { margin-top: auto; padding-top: 22px; }
   .dots { display: flex; gap: 6px; align-items: center; }
@@ -136,29 +143,31 @@
   .stage::after { right: 0; background: linear-gradient(270deg, rgba(10, 8, 7, .82), rgba(10, 8, 7, 0)); }
 
   .track {
-    position: absolute; left: 0; top: 50%;
-    display: flex; align-items: center; gap: 32px;
-    height: 430px; margin-top: -215px;
+    position: absolute; left: 0; top: calc(50% - 16px);
+    display: flex; align-items: center; gap: var(--card-gap);
+    height: var(--card-h); margin-top: calc(var(--card-h) / -2);
     transform-style: preserve-3d;
     transition: transform .62s cubic-bezier(.22, .8, .2, 1);
     will-change: transform;
   }
 
+  /* Every size inside a card is in `em` off --card-fs, so cards stay proportional at any width */
   .card {
-    position: relative; flex: none; width: 322px; height: 430px; border-radius: 32px;
-    padding: 28px 26px 21px; display: flex; flex-direction: column; text-align: left;
+    position: relative; flex: none; width: var(--card-w); height: var(--card-h); border-radius: 2.4em;
+    padding: 1.85em 1.75em 1.35em; display: flex; flex-direction: column; text-align: left;
+    font-size: var(--card-fs);
     background: linear-gradient(158deg, rgba(58, 51, 46, .52) 0%, rgba(31, 26, 23, .46) 55%, rgba(20, 17, 15, .44) 100%);
     border: 1px solid rgba(245, 239, 230, .13);
     -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%);
     box-shadow: 0 30px 60px -22px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 255, 255, .07);
-    transform: scale(.82) translateZ(-150px);
-    opacity: .36; filter: blur(3px) saturate(.55);
+    transform: scale(.84) translateZ(-150px);
+    opacity: .34; filter: blur(3px) saturate(.55);
     transition: transform .62s cubic-bezier(.22, .8, .2, 1), opacity .5s ease, filter .5s ease, border-color .5s ease, box-shadow .5s ease, background .5s ease;
     cursor: pointer; user-select: none; -webkit-user-select: none; overflow: hidden;
   }
   .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
   .card.active {
-    transform: scale(1.07) translateZ(40px);
+    transform: scale(1.05) translateZ(40px);
     opacity: 1; filter: none; cursor: default;
     background: linear-gradient(158deg, rgba(70, 62, 56, .58) 0%, rgba(36, 31, 27, .52) 55%, rgba(22, 19, 17, .5) 100%);
     border-color: var(--c-line);
@@ -171,37 +180,39 @@
     transform: skewX(-14deg); animation: sheen 5.2s ease-in-out infinite; opacity: .8; }
   @keyframes sheen { 0%, 58% { left: -60%; } 88%, 100% { left: 130%; } }
 
-  .card .no { position: absolute; top: 0; right: 16px; font-size: 108px; font-weight: 800; line-height: 1; letter-spacing: -.055em; color: rgba(245, 239, 230, .045); transition: color .5s ease; pointer-events: none; }
+  .card .no { position: absolute; top: -.04em; right: .2em; font-size: 8em; font-weight: 800; line-height: 1; letter-spacing: -.055em; color: rgba(245, 239, 230, .045); transition: color .5s ease; pointer-events: none; }
   .card.active .no { color: var(--c-ghost); }
 
   .card-top { position: relative; display: flex; align-items: center; justify-content: space-between; }
-  .icon-tile { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; color: var(--c);
+  .icon-tile { width: 4em; height: 4em; border-radius: 1.25em; display: grid; place-items: center; color: var(--c);
     background: linear-gradient(150deg, var(--c-soft), rgba(245, 239, 230, .02));
     border: 1px solid var(--c-line);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 10px 28px -14px var(--c-line); }
-  .icon-tile .ic { width: 28px; height: 28px; filter: drop-shadow(0 0 12px var(--c-glow)); }
+  .icon-tile .ic { width: 2em; height: 2em; filter: drop-shadow(0 0 12px var(--c-glow)); }
 
-  .card h3 { position: relative; margin-top: 24px; font-size: 26px; font-weight: 780; letter-spacing: -.02em; line-height: 1.2; color: #fffaf3; text-wrap: balance; }
-  .card .sub { position: relative; margin-top: 9px; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; color: #ece3d6; word-break: break-word; }
+  .card h3 { position: relative; margin-top: 1.15em; font-size: 2.45em; font-weight: 800; letter-spacing: -.02em; line-height: 1.16; color: #fffaf3; text-wrap: balance; }
+  .card .sub { position: relative; margin-top: .45em; font-family: var(--font-mono); font-size: 1.08em; line-height: 1.5; color: #f0e8dc; word-break: break-word; }
   .card .sub .mark {
     background-image: linear-gradient(transparent 62%, var(--c-soft) 62%);
     background-repeat: no-repeat; background-position: 0 100%;
     background-size: 0% 100%;
-    padding: 2px 3px; margin: 0 -3px;
+    padding: .1em .16em; margin: 0 -.16em;
     -webkit-box-decoration-break: clone; box-decoration-break: clone;
     transition: background-size .05s ease;
   }
   .card.active .sub .mark { background-size: 100% 100%; transition: background-size .72s cubic-bezier(.22, .8, .2, 1) .26s; }
   .card .sub a { text-decoration: none; }
 
-  .card ul { position: relative; margin-top: 19px; list-style: none; display: grid; gap: 9px; }
-  .card li { position: relative; padding-left: 15px; font-size: 12.8px; line-height: 1.62; color: #b8ada0; }
-  .card li::before { content: ""; position: absolute; left: 0; top: 8.5px; width: 5px; height: 5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c-line); opacity: .9; }
+  .card ul { position: relative; margin-top: 1.3em; list-style: none; display: grid; gap: .95em; }
+  .card li { position: relative; padding-left: 1.15em; }
+  .card li::before { content: ""; position: absolute; left: 0; top: .62em; width: .3em; height: .3em; border-radius: 50%; background: var(--c); box-shadow: 0 0 .7em var(--c-line); opacity: .95; }
+  .card li strong { display: block; font-size: 1.3em; font-weight: 760; line-height: 1.28; color: #fffdf8; letter-spacing: -.005em; }
+  .card li span { display: block; margin-top: .16em; font-size: 1.1em; line-height: 1.42; color: #c9beb1; }
 
-  .card-foot { position: relative; margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(245, 239, 230, .07); }
-  .card-foot .brand-mini { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(245, 239, 230, .42); }
-  .card-foot .brand-mini i { width: 5px; height: 5px; border-radius: 50%; background: var(--c); display: block; }
-  .card-foot .count { font-family: var(--font-mono); font-size: 10px; color: rgba(245, 239, 230, .4); }
+  .card-foot { position: relative; margin-top: auto; padding-top: .85em; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(245, 239, 230, .07); }
+  .card-foot .brand-mini { display: inline-flex; align-items: center; gap: .5em; font-family: var(--font-mono); font-size: .68em; letter-spacing: .14em; text-transform: uppercase; color: rgba(245, 239, 230, .46); }
+  .card-foot .brand-mini i { width: .38em; height: .38em; border-radius: 50%; background: var(--c); display: block; }
+  .card-foot .count { font-family: var(--font-mono); font-size: .68em; color: rgba(245, 239, 230, .44); }
 
   .card.cta { border-color: var(--c-line); background: linear-gradient(158deg, rgba(96, 52, 34, .58) 0%, rgba(44, 27, 20, .55) 50%, rgba(22, 16, 13, .58) 100%); }
   .card.cta:not(.active) { opacity: .5; }
@@ -226,36 +237,38 @@
     .sidebar { padding: 24px 30px 18px; }
     .hero { margin-top: 18px; }
     .chapter { margin-top: 20px; }
-    .story { margin-top: 9px; line-height: 1.7; }
+    .chapter-title { font-size: 21px; }
+    .story { margin-top: 9px; font-size: 14.5px; line-height: 1.68; }
     .takeaway { margin-top: 12px; padding: 10px 13px; }
     .side-foot { padding-top: 14px; }
     .hint { margin-top: 8px; }
   }
   @media (max-width: 1180px) and (min-width: 861px) {
-    :root { --sidebar-w: 350px; }
-    .card { width: 290px; height: 404px; }
-    .track { height: 404px; margin-top: -202px; gap: 26px; }
-    .hero h1 { font-size: 28px; }
+    :root { --sidebar-w: 340px; }
+    .sidebar { padding-left: 28px; padding-right: 28px; }
+    .hero h1 { font-size: 27px; }
   }
   @media (max-width: 860px) {
+    :root { --card-w: 264px; --card-h: 312px; --card-fs: 10.2px; --card-gap: 22px; --sidebar-w: 0px; }
     .frame { grid-template-columns: 1fr; grid-template-rows: 52dvh 1fr; }
     .stage { grid-row: 1; }
-    .sidebar { grid-row: 2; padding: 20px 22px 16px; border-right: 0; border-top: 1px solid var(--line); overflow-y: auto; }
-    .track { height: 340px; margin-top: -170px; gap: 22px; top: calc(50% - 16px); }
-    .card { width: 250px; height: 340px; padding: 20px 19px 15px; border-radius: 24px; }
-    .icon-tile { width: 48px; height: 48px; border-radius: 15px; }
-    .icon-tile .ic { width: 23px; height: 23px; }
-    .card h3 { margin-top: 15px; font-size: 21px; }
-    .card .sub { font-size: 11.5px; }
-    .card ul { margin-top: 11px; gap: 5px; }
-    .card li { font-size: 11px; line-height: 1.5; }
-    .card-foot { padding-top: 9px; }
-    .card .no { font-size: 76px; }
+    .sidebar { grid-row: 2; padding: 20px 22px 16px; border-right: 0; border-top: 1px solid var(--line); overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(245, 239, 230, .18) transparent; }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(245, 239, 230, .18); border-radius: 99px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .track { top: calc(50% - 16px); }
+    /* narrow cards: lead each point with the bold headline only */
+    .card li span { display: none; }
+    .card li { padding-left: 1.2em; }
+    .card li strong { font-size: 1.42em; }
+    .card h3 { margin-top: 1em; font-size: 2.2em; }
+    .card ul { margin-top: 1.05em; gap: .8em; }
+    .card-foot { padding-top: .7em; }
     .hero { margin-top: 18px; }
     .hero h1 { font-size: 24px; }
     .chapter { margin-top: 18px; }
-    .chapter-title { font-size: 18px; }
-    .story { font-size: 13.5px; line-height: 1.7; margin-top: 8px; }
+    .chapter-title { font-size: 19px; }
+    .story { font-size: 13.8px; line-height: 1.7; margin-top: 8px; }
     .takeaway { margin-top: 12px; }
     .side-foot { padding-top: 14px; }
     .hint { display: none; }
@@ -263,10 +276,42 @@
     .navbtn { width: 38px; height: 38px; }
     .card.active::after { animation: none; }
   }
+  @media (min-width: 481px) and (max-width: 860px) {
+    :root { --card-w: min(400px, 86vw, calc(52dvh - 78px)); --card-h: calc(var(--card-w) * .93); --card-fs: calc(var(--card-w) / 34); }
+    .card h3 { margin-top: 1.15em; font-size: 2.45em; }
+    .card ul { margin-top: 1.3em; gap: .95em; }
+    .card li { padding-left: 1.15em; }
+    .card li strong { font-size: 1.3em; }
+    .card li span { display: block; }
+    .card-foot { padding-top: .85em; }
+  }
+  @media (max-width: 480px) and (max-height: 740px) {
+    :root { --card-w: 242px; --card-h: 284px; --card-fs: 9.6px; }
+    .frame { grid-template-rows: 58dvh 1fr; }
+    .track { top: calc(50% - 22px); }
+    .hero { display: none; }
+    .sidebar { padding: 16px 20px 12px; }
+    .chapter { margin-top: 8px; }
+    .story { font-size: 12.5px; line-height: 1.58; }
+    .takeaway { margin-top: 9px; padding: 8px 12px 9px; }
+    .side-foot { padding-top: 10px; }
+  }
+  @media (max-width: 860px) and (max-height: 480px) {
+    :root { --card-w: min(420px, 52vw, 84dvh, calc(100vw - 300px - 70px)); --card-h: calc(var(--card-w) * .93); --card-fs: calc(var(--card-w) / 34); --card-gap: 24px; }
+    .frame { grid-template-columns: 280px 1fr; grid-template-rows: 1fr; }
+    .stage { grid-column: 2; grid-row: 1; }
+    .sidebar { grid-column: 1; grid-row: 1; padding: 14px 18px 10px; border-top: 0; border-right: 1px solid var(--line); }
+    .track { top: 50%; }
+    .hero { display: none; }
+    .stage-bar { display: none; }
+    .card li span { display: none; }
+  }
+  @media (max-width: 560px) {
+    /* phones: drop the big slogan so the chapter story and controls fit on screen */
+    .hero { display: none; }
+    .chapter { margin-top: 14px; }
+  }
   @media (max-width: 480px) {
-    .card { width: 232px; height: 322px; }
-    .track { height: 322px; margin-top: -161px; top: calc(50% - 18px); }
-    .card h3 { font-size: 19px; }
     .tk-label, .kicker { letter-spacing: .14em; }
   }
 
@@ -381,61 +426,61 @@
       cards: [
         {
           icon: 'i-scan', color: '#ff7a45', tag: 'analyze', title: '自动解析', sub: 'analyze .',
-          bullets: ['识别 Node · Python · Go · Rust 等 11 种生态', '推断项目类型、入口、模块与可执行命令'],
+          points: [['11 种生态，一眼识别', 'Node · Python · Go · Rust 等，读清单即知'], ['入口与模块自动推断', '项目类型、目录划分、可执行命令一次到位'], ['零配置启动', '不改一行代码，几十毫秒完成解析']],
           story: '把仓库交给它：读取<strong>清单、目录与 CI 配置</strong>，几十毫秒内读懂项目类型、入口与模块划分。',
           takeaway: '零配置，不改一行代码也能开始。'
         },
         {
           icon: 'i-translate', color: '#f2b35a', tag: 'bilingual', title: '中英双语 README', sub: 'README.md + README.en.md',
-          bullets: ['一份内容，中英两版同步生成', '自动生成语言切换行与章节开关'],
+          points: [['一份内容，双语同步', '中文 README 与 README.en.md 一起生成'], ['中英自动互链', '语言切换行与章节开关开箱即用'], ['三种模式随心选', '双语 / 仅中文 / 仅英文，随时切换']],
           story: '同一份项目信息，同时产出<strong>中文与英文</strong>两份 README，并互相链接——中文用户和全球社区都能读懂。',
           takeaway: '语言模式：双语 / 仅中文 / 仅英文。'
         },
         {
           icon: 'i-award', color: '#6cb8ff', tag: 'badges', title: '功能徽章', sub: 'badges',
-          bullets: ['License · Language · Runtime · CI · Stars · PRs', '离线内联 SVG 预览，复制即用'],
+          points: [['7 类内置徽章', 'License · Language · Runtime · Tests · Stars · PRs 等'], ['离线内联 SVG 预览', '不联网也能看到真实效果，复制即用'], ['自定义徽章', 'label、颜色、链接都能改，告别手写参数']],
           story: '从许可证、语言到 CI 状态与 GitHub Stars，<strong>一键勾选</strong>；预览完全离线，贴进 Markdown 就能用。',
           takeaway: '不再手写 shields.io 的参数。'
         },
         {
           icon: 'i-diagram', color: '#4fd1b0', tag: 'architecture', title: '架构图', sub: 'Mermaid + SVG',
-          bullets: ['按模块角色自动分层与连线', '同时输出 .mmd 与 .svg 两种格式'],
+          points: [['按模块自动分层', '从 src/ 结构推断层级与依赖连线'], ['Mermaid + SVG 双格式', 'README 里能渲染，离线也能看'], ['随仓库一起演进', '改了代码重新生成，无需手绘']],
           story: '从 <code>src/</code> 的模块结构推断分层与依赖，生成 <strong>Mermaid 流程图</strong>和一张内联 SVG——README 里能渲染，离线也能看。',
           takeaway: '架构图随仓库演进，重新生成即可。'
         },
         {
           icon: 'i-license', color: '#b79cff', tag: 'license', title: '开源许可证', sub: 'MIT · Apache-2.0 · GPL-3.0',
-          bullets: ['7 种 SPDX 许可证原文内置', '自动填入年份与作者，附权利与限制说明'],
+          points: [['7 种 SPDX 许可证', 'MIT · Apache-2.0 · GPL-3.0 · MPL-2.0 等'], ['年份与作者自动填好', '生成即用的 LICENSE，不用改占位符'], ['权利与限制讲明白', '权限、要求、限制逐条说明，选择不踩坑']],
           story: 'MIT、Apache-2.0、BSD-3-Clause、ISC、MPL-2.0、GPL-3.0、Unlicense——<strong>选择困难也被照顾到</strong>：权利、要求、限制逐条讲清楚。',
           takeaway: '选好即可写入 LICENSE 文件。'
         },
         {
           icon: 'i-check', color: '#5fd07a', tag: 'quality', title: '质量检查', sub: '100 / 100 · A+',
-          bullets: ['15 项规则、百分制与 A+ ~ D 等级', '逐条给出可执行的修复建议'],
+          points: [['15 项规则，百分制评分', 'A+ 到 D 等级，README 成色一眼可见'], ['逐条给出修复建议', '缺什么、怎么改，报告里直接写明'], ['可接入 CI 当门禁', '--min 90，不达标就让流水线失败']],
           story: '像一位挑剔的维护者审阅你的 README：<strong>15 项规则</strong>打分，指出缺什么、怎么改；<code>--min 90</code> 还能接进 CI 当门禁。',
           takeaway: '自举验收：本工具自己的 README 拿到 100 分。'
         },
         {
           icon: 'i-studio', color: '#ff8fab', tag: 'studio', title: 'Studio 工作台', sub: '127.0.0.1:4321',
-          bullets: ['预览 · 分栏 · 源码 三种视图', '手改 Markdown 受保护，表单与文档同屏联动'],
+          points: [['预览 · 分栏 · 源码', '三种视图随写随看，实时刷新'], ['表单与文档联动', '改一个字段，右侧 README 立刻更新'], ['手改内容受保护', '直接编辑的 Markdown 不会被模板覆盖']],
           story: '在浏览器里<strong>边改边看</strong>：左侧改文案，右侧实时刷新；想直接改 Markdown 也行，手改内容不会被模板覆盖。',
           takeaway: '只监听本机地址，代码不离开这台电脑。'
         },
         {
           icon: 'i-download', color: '#ffa25a', tag: 'export', title: '一键导出', sub: 'ZIP · 写回项目',
-          bullets: ['下载 ZIP 或复制单个文件', '写回项目前自动备份到 .readmeforge/backups/'],
+          points: [['ZIP 一键打包', '所有产物一次带走，或复制单个文件'], ['直接写回项目', '路径白名单限制，只写该写的文件'], ['覆盖前自动备份', '旧文件存入 .readmeforge/backups/，随时找回']],
           story: '满意了再落地：打包成 <strong>ZIP</strong> 带走，或者直接写回项目——路径白名单限制，覆盖前自动备份。',
           takeaway: '导出前先看一遍质量评分更安心。'
         },
         {
           icon: 'i-shield', color: '#58c7d6', tag: 'local-first', title: '本地优先 · 零依赖', sub: '0 deps · no LLM',
-          bullets: ['纯 Node.js 实现，git clone 即可运行', '不联网、不调用大模型、不上传任何代码'],
+          points: [['纯 Node.js，零依赖', 'git clone 后直接运行，连 npm install 都省了'], ['不联网，不调大模型', '没有 API Key，代码和文档不出本机'], ['断网也能用', 'README 需要的信息，本来就藏在仓库里']],
           story: '不需要 API Key、不需要大模型，<code>npm install</code> 都不用跑：<strong>克隆即用</strong>，断网也能跑。',
           takeaway: 'README 的信息本就藏在仓库里。'
         },
         {
           icon: 'i-spark', color: '#ff7a45', tag: 'start now', title: '开始锻造', sub: '<a href="' + REPO_URL + '" target="_blank" rel="noopener">github.com/switch33-os/readmeforge</a>',
-          bullets: ['node bin/readmeforge.js studio .', 'MIT 协议开源 · 欢迎 Star 与 PR'],
+          points: [['现在就试试', 'node bin/readmeforge.js studio .'], ['MIT 协议开源', '欢迎 Star、提 Issue 与 PR'], ['给个 Star 吧', '让下一个开源项目，从头就体面']],
           story: '给 ReadmeForge 一个 Star，或者 <strong>Fork 一份</strong>，让你的下一个开源项目从头就体面。',
           takeaway: '50 秒看完，5 分钟就能用上。', cta: true
         }
@@ -453,61 +498,61 @@
       cards: [
         {
           icon: 'i-scan', color: '#ff7a45', tag: 'analyze', title: 'Auto Analysis', sub: 'analyze .',
-          bullets: ['Detects Node, Python, Go, Rust and 7 more ecosystems', 'Infers project type, entry points, modules and commands'],
+          points: [['11 ecosystems at a glance', 'Node, Python, Go, Rust and more — read from manifests'], ['Entry points & modules inferred', 'Project type, layout and runnable commands in one pass'], ['Zero configuration', 'No code changes; analysis takes milliseconds']],
           story: 'Hand it a repository: it reads <strong>manifests, folders and CI config</strong>, then works out the project type, entry points and modules in milliseconds.',
           takeaway: 'Zero configuration — start without touching a line of code.'
         },
         {
           icon: 'i-translate', color: '#f2b35a', tag: 'bilingual', title: 'Bilingual README', sub: 'README.md + README.en.md',
-          bullets: ['One source, Chinese and English generated together', 'Language switcher line and section toggles built in'],
+          points: [['One source, two languages', 'Chinese README and README.en.md generated together'], ['Cross-linked out of the box', 'Language switcher line and section toggles built in'], ['Three modes to choose', 'Bilingual, Chinese-only or English-only']],
           story: 'Project facts go in once; get a <strong>Chinese</strong> and an <strong>English</strong> README out, cross-linked so both audiences feel at home.',
           takeaway: 'Modes: bilingual / Chinese only / English only.'
         },
         {
           icon: 'i-award', color: '#6cb8ff', tag: 'badges', title: 'Badges', sub: 'badges',
-          bullets: ['License · Language · Runtime · CI · Stars · PRs', 'Offline inline-SVG preview, ready to copy'],
+          points: [['7 built-in badge types', 'License, Language, Version, Runtime, Tests, Stars, PRs'], ['Offline inline-SVG preview', 'See the real badge without a network, copy and go'], ['Custom badges', 'Set label, colour and link — no shields.io params by hand']],
           story: 'From license and language to CI status and GitHub stars — <strong>toggle what you need</strong>, previewed offline and pointed at shields.io.',
           takeaway: 'Never hand-write shields.io parameters again.'
         },
         {
           icon: 'i-diagram', color: '#4fd1b0', tag: 'architecture', title: 'Architecture', sub: 'Mermaid + SVG',
-          bullets: ['Layers and edges inferred from module roles', 'Exports both .mmd and .svg'],
+          points: [['Layers inferred from modules', 'Structure under src/ becomes layers and dependency edges'], ['Mermaid + SVG, both formats', 'Renders inside READMEs and offline alike'], ['Grows with the repo', 'Re-run after code changes — no hand-drawn diagrams']],
           story: 'The structure of <code>src/</code> becomes layers and dependencies: a <strong>Mermaid flowchart</strong> plus an inline SVG that renders in READMEs and offline alike.',
           takeaway: 'Re-run it whenever the repo evolves.'
         },
         {
           icon: 'i-license', color: '#b79cff', tag: 'license', title: 'Open-source License', sub: 'MIT · Apache-2.0 · GPL-3.0',
-          bullets: ['Full text of 7 SPDX licenses included', 'Auto-fills year and author, with permissions and limits'],
+          points: [['7 SPDX licenses included', 'MIT, Apache-2.0, GPL-3.0, MPL-2.0 and more'], ['Year and author filled in', 'A ready LICENSE file with no placeholders to edit'], ['Permissions & limits spelled out', 'What each license allows, requires and forbids']],
           story: 'MIT, Apache-2.0, BSD-3-Clause, ISC, MPL-2.0, GPL-3.0, Unlicense — with <strong>permissions, conditions and limits</strong> spelled out.',
           takeaway: 'Pick one and the LICENSE file is written.'
         },
         {
           icon: 'i-check', color: '#5fd07a', tag: 'quality', title: 'Quality Report', sub: '100 / 100 · A+',
-          bullets: ['15 rules, a 100-point score and an A+ to D grade', 'Actionable fix suggestions for every finding'],
+          points: [['15 rules, 100-point score', 'An A+ to D grade shows README health at a glance'], ['Actionable fixes for every finding', 'What is missing and how to fix it, written in the report'], ['A CI gate when you want it', '--min 90 fails the pipeline when quality drops']],
           story: 'A picky maintainer reviews your README: <strong>15 rules</strong> score it, explain what is missing and how to fix it; <code>--min 90</code> turns it into a CI gate.',
           takeaway: 'Self-check: this tool ships its own README at 100 points.'
         },
         {
           icon: 'i-studio', color: '#ff8fab', tag: 'studio', title: 'Studio Workbench', sub: '127.0.0.1:4321',
-          bullets: ['Preview · Split · Source views', 'Hand edits are protected; forms stay in sync with the document'],
+          points: [['Preview · Split · Source', 'Three views that refresh as you write'], ['Forms and document in sync', 'Change a field, watch the README update on the right'], ['Hand edits stay protected', 'Markdown you edit directly is never overwritten']],
           story: 'Edit in the browser and <strong>watch it render live</strong>: change copy on the left, see the README refresh on the right. Direct Markdown edits are respected.',
           takeaway: 'Binds to 127.0.0.1 only — your code never leaves the machine.'
         },
         {
           icon: 'i-download', color: '#ffa25a', tag: 'export', title: 'One-click Export', sub: 'ZIP · write back',
-          bullets: ['Download a ZIP bundle or copy a single file', 'Automatic backup to .readmeforge/backups/ before overwriting'],
+          points: [['ZIP bundle in one click', 'Take every file at once, or copy a single one'], ['Write straight back', 'Path allowlist keeps writes to the files that belong'], ['Backup before overwrite', 'Old files go to .readmeforge/backups/, easy to restore']],
           story: 'When it looks right, ship it: grab a <strong>ZIP</strong> or write straight back into the project — path-allowlisted, with automatic backups.',
           takeaway: 'Check the quality score once more before exporting.'
         },
         {
           icon: 'i-shield', color: '#58c7d6', tag: 'local-first', title: 'Local-first · Zero deps', sub: '0 deps · no LLM',
-          bullets: ['Pure Node.js — runs straight from a git clone', 'No network, no LLM calls, no code upload'],
+          points: [['Pure Node.js, zero deps', 'Runs straight after git clone — no npm install'], ['No network, no LLM', 'No API keys; code and docs never leave your machine'], ['Works fully offline', 'The facts a README needs already live in your repo']],
           story: 'No API key, no model, not even an <code>npm install</code>: <strong>clone and run</strong>, fully offline.',
           takeaway: 'The facts a README needs already live inside your repo.'
         },
         {
           icon: 'i-spark', color: '#ff7a45', tag: 'start now', title: 'Start Forging', sub: '<a href="' + REPO_URL + '" target="_blank" rel="noopener">github.com/switch33-os/readmeforge</a>',
-          bullets: ['node bin/readmeforge.js studio .', 'Open source under MIT — stars and PRs welcome'],
+          points: [['Try it right now', 'node bin/readmeforge.js studio .'], ['MIT licensed', 'Stars, issues and pull requests are welcome'], ['Star the repo', 'Let your next open-source project look great from day one']],
           story: 'Give ReadmeForge a star or <strong>fork it</strong> — and let your next open-source project look great from day one.',
           takeaway: 'A 50-second tour; about five minutes to your first README.', cta: true
         }
@@ -558,7 +603,7 @@
           '</div>' +
           '<h3>' + c.title + '</h3>' +
           '<div class="sub"><span class="mark">' + c.sub + '</span></div>' +
-          '<ul>' + c.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>' +
+          '<ul>' + c.points.map(function (p) { return '<li><strong>' + p[0] + '</strong><span>' + p[1] + '</span></li>'; }).join('') + '</ul>' +
           '<div class="card-foot"><span class="brand-mini"><i></i>ReadmeForge</span><span class="count">' + pad2(i + 1) + ' / ' + pad2(list.length) + '</span></div>' +
         '</article>';
     }).join('');
